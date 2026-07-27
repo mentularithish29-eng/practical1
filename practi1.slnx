@@ -1,0 +1,83 @@
+using System;
+
+namespace StudentInformation
+{
+    class Student
+    {
+        private int admissionNo;
+        private string studentName;
+        private int semester;
+        private string course;
+        private double fees;
+        private double percentage;
+        private double scholarship;
+        private double payableFees;
+
+        public Student(int admissionNo, string studentName, int semester,
+                       string course, double fees, double percentage)
+        {
+            this.admissionNo = admissionNo;
+            this.studentName = studentName;
+            this.semester = semester;
+            this.course = course;
+            this.fees = fees;
+            this.percentage = percentage;
+
+            if (percentage >= 90)
+                scholarship = fees * 0.50;
+            else if (percentage >= 70)
+                scholarship = fees * 0.20;
+            else
+                scholarship = 0;
+
+            payableFees = fees - scholarship;
+        }
+
+        public void ShowStudentInfo()
+        {
+            Console.WriteLine("\n========================================");
+            Console.WriteLine("       STUDENT ADMISSION DETAILS");
+            Console.WriteLine("========================================");
+            Console.WriteLine("Admission No : " + admissionNo);
+            Console.WriteLine("Name         : " + studentName);
+            Console.WriteLine("Semester     : " + semester);
+            Console.WriteLine("Course       : " + course);
+            Console.WriteLine("Fees         : " + fees);
+            Console.WriteLine("Percentage   : " + percentage + "%");
+            Console.WriteLine("Scholarship  : " + scholarship);
+            Console.WriteLine("Fees to Pay  : " + payableFees);
+            Console.WriteLine("========================================");
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.Write("Enter Admission Number: ");
+            int admissionNo = Convert.ToInt32(Console.ReadLine());
+
+            Console.Write("Enter Student Name: ");
+            string studentName = Console.ReadLine();
+
+            Console.Write("Enter Semester: ");
+            int semester = Convert.ToInt32(Console.ReadLine());
+
+            Console.Write("Enter Course: ");
+            string course = Console.ReadLine();
+
+            Console.Write("Enter Total Fees: ");
+            double fees = Convert.ToDouble(Console.ReadLine());
+
+            Console.Write("Enter Percentage: ");
+            double percentage = Convert.ToDouble(Console.ReadLine());
+
+            Student student = new Student(admissionNo, studentName, semester,
+                                          course, fees, percentage);
+
+            student.ShowStudentInfo();
+
+            Console.ReadKey();
+        }
+    }
+}
